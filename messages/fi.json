@@ -1191,7 +1191,7 @@
     "retry": "Yritä uudelleen",
     "errorDetailsToggle": "Näytä tiedot",
     "hoursTimezoneHint": "Aukioloajat tulkitaan Perustiedot-osiossa asetetussa aikavyöhykkeessä.",
-    "hoursNotSavedHint": "Nämä ovat ehdotettuja aukioloaikoja, joita ei ole vielä tallennettu. Muuta jotain päivää ja tallenna ottaaksesi ne käyttöön.",
+    "hoursNotSavedHint": "Nämä ovat ehdotettuja aukioloaikoja, joita ei ole vielä tallennettu. Muokkaa jonkin päivän aukioloaikoja ja tallenna muutokset ottaaksesi ne käyttöön.",
     "regenerate": {
       "label": "Päivitä verkkosivustolta",
       "description": "Hae tuoreet tiedot verkkosivustoltasi. Vain löydetyt kentät päivitetään — tarkista ja tallenna, kun olet valmis.",
