@@ -1191,6 +1191,7 @@
     "retry": "Try again",
     "errorDetailsToggle": "Show details",
     "hoursTimezoneHint": "Hours are interpreted in the timezone set under Company.",
+    "hoursNotSavedHint": "These are suggested hours and are not saved yet. Change a day and save to apply them.",
     "regenerate": {
       "label": "Regenerate from website",
       "description": "Pull fresh facts from your website. Only the fields it finds are updated — review and save when ready.",

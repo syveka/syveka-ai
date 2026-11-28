@@ -109,6 +109,7 @@ export function BusinessDnaForm({
   updatedAt,
   services,
   canManageServices,
+  hoursSaved = true,
 }: {
   initial: BusinessDnaInitial;
   isNew: boolean;
@@ -116,6 +117,8 @@ export function BusinessDnaForm({
   updatedAt: string | null;
   services: BusinessDnaServiceItem[];
   canManageServices: boolean;
+  /** False when no opening hours are stored and the form shows suggested hours. */
+  hoursSaved?: boolean;
 }) {
   const t = useTranslations("businessDna");
   const tc = useTranslations("common");
@@ -490,6 +493,9 @@ export function BusinessDnaForm({
                   <input type="hidden" name="openingHours" value={JSON.stringify(hours)} />
                 ) : null}
                 <p className="pt-1 text-xs text-muted-foreground">{t("hoursTimezoneHint")}</p>
+                {!hoursSaved && !hoursTouched ? (
+                  <p className="text-xs text-muted-foreground">{t("hoursNotSavedHint")}</p>
+                ) : null}
               </fieldset>
             </CardContent>
           </Card>
