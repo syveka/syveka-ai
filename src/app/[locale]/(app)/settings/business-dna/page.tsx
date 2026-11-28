@@ -15,6 +15,9 @@ export default async function BusinessDnaSettingsPage() {
   const [record, services] = await Promise.all([getBusinessDNA(ctx), listBusinessDnaServices(ctx)]);
   const isNew = record === null;
   const canWrite = can(ctx.role, "business-dna:write");
+  // The same object check as openingHoursForForm: anything else shows suggested hours.
+  const openingHours = record?.openingHours;
+  const hoursSaved = !!openingHours && typeof openingHours === "object";
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -38,6 +41,7 @@ export default async function BusinessDnaSettingsPage() {
         updatedAt={record?.updatedAt.toISOString() ?? null}
         services={services}
         canManageServices={canWrite && !isNew}
+        hoursSaved={hoursSaved}
         initial={{
           displayName: record?.displayName ?? "",
           industry: record?.industry ?? "",
