@@ -22,13 +22,13 @@ export type ModelChoice = {
 };
 
 const ROUTES: Record<AiTask, ModelChoice> = {
-  chat: { provider: "anthropic", model: "claude-sonnet-4-5", maxTokens: 4096 },
+  chat: { provider: "anthropic", model: "claude-sonnet-5-5", maxTokens: 4096 },
   deep: { provider: "anthropic", model: "claude-opus-4-8", maxTokens: 8192 },
   utility: { provider: "anthropic", model: "claude-haiku-4-5-20251001", maxTokens: 1024 },
   title: { provider: "anthropic", model: "claude-haiku-4-5-20251001", maxTokens: 64 },
   sentiment: { provider: "anthropic", model: "claude-haiku-4-5-20251001", maxTokens: 16 },
   summary: { provider: "anthropic", model: "claude-haiku-4-5-20251001", maxTokens: 1024 },
-  draft: { provider: "anthropic", model: "claude-sonnet-4-5", maxTokens: 1024 },
+  draft: { provider: "anthropic", model: "claude-sonnet-5-5", maxTokens: 1024 },
   // Vapi voice assistants (src/server/integrations/vapi.ts) -- Vapi validates
   // model.model against its own accepted-model allowlist, confirmed 2026-09-15
   // in production (Vapi POST /assistant -> 400 rejected the unrelated "chat"

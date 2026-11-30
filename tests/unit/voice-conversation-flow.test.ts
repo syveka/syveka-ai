@@ -405,7 +405,7 @@ describe("live voice: one accepted turn → at most one paid generation", () => 
       deepMode: true,
     });
     expect(c.status).toBe(200);
-    expect(m.streamClaude.mock.calls[0]![0].model).toBe("claude-sonnet-4-5");
+    expect(m.streamClaude.mock.calls[0]![0].model).toBe("claude-sonnet-5-5");
   });
 
   it("turn grant → exactly one chat generation, in voice mode with its bounds", async () => {
@@ -419,7 +419,7 @@ describe("live voice: one accepted turn → at most one paid generation", () => 
     const call = m.streamClaude.mock.calls[0]![0];
     // Bounds: standard chat model (not the conversation's pinned Opus), short
     // output, 2 rounds, no retries, read-only tools, spoken style.
-    expect(call.model).toBe("claude-sonnet-4-5");
+    expect(call.model).toBe("claude-sonnet-5-5");
     expect(call.maxTokens).toBe(400);
     expect(call.maxToolRounds).toBe(2);
     expect(call.maxAttempts).toBe(1);
