@@ -257,6 +257,14 @@ describe("a stored conversation model can't buy more than the plan includes", ()
     expect(modelUsed()).toBe(STANDARD);
   });
 
+  it("a pin on the retired claude-sonnet-4-5 runs on the current standard model", async () => {
+    // Conversations created before 2026-11-30 store this model; it now returns 404.
+    m.pinnedModel = "claude-sonnet-4-5";
+    await (await chat()).text();
+    expect(STANDARD).toBe("claude-sonnet-5-5");
+    expect(modelUsed()).toBe(STANDARD);
+  });
+
   it("a deep pin is honored on a plan the catalog lists", async () => {
     m.deepPlans.add("PRO");
     m.plans.set(ORG_A, "PRO");
