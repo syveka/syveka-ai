@@ -109,7 +109,7 @@ describe("AI chat route integration", () => {
     expect(response.headers.get("content-type")).toContain("text/event-stream");
     const body = await response.text();
     expect(body).toContain('"type":"text"');
-    expect(body).toContain('"estimatedCostUsd":0.0105');
+    expect(body).toContain('"estimatedCostUsd":0.007');
     expect(mocks.moderation).toHaveBeenCalledTimes(2);
     expect(mocks.limitAiChat).toHaveBeenCalledWith(
       "11111111-1111-4111-8111-111111111111",
@@ -118,7 +118,7 @@ describe("AI chat route integration", () => {
     expect(mocks.messageCreate).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          estimatedCostUsd: 0.0105,
+          estimatedCostUsd: 0.007,
           tokensIn: 1_000,
           tokensOut: 500,
         }),
