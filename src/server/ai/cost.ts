@@ -3,9 +3,12 @@ export type TokenUsage = { tokensIn: number; tokensOut: number };
 type ModelPrice = { inputPerMillionUsd: number; outputPerMillionUsd: number };
 
 const MODEL_PRICES: Array<[RegExp, ModelPrice]> = [
-  [/claude-opus/i, { inputPerMillionUsd: 15, outputPerMillionUsd: 75 }],
-  [/claude-sonnet/i, { inputPerMillionUsd: 3, outputPerMillionUsd: 15 }],
-  [/claude-haiku/i, { inputPerMillionUsd: 0.8, outputPerMillionUsd: 4 }],
+  // Rates for the routed models (src/server/ai/router.ts): Opus 4.8, Sonnet 5.5
+  // and Haiku 4.5, per https://platform.claude.com/docs/en/about-claude/pricing
+  // (checked 2026-12-01).
+  [/claude-opus/i, { inputPerMillionUsd: 5, outputPerMillionUsd: 25 }],
+  [/claude-sonnet/i, { inputPerMillionUsd: 2, outputPerMillionUsd: 10 }],
+  [/claude-haiku/i, { inputPerMillionUsd: 1, outputPerMillionUsd: 5 }],
   [/gpt-4o-mini/i, { inputPerMillionUsd: 0.15, outputPerMillionUsd: 0.6 }],
   [/gpt-4o/i, { inputPerMillionUsd: 2.5, outputPerMillionUsd: 10 }],
 ];
